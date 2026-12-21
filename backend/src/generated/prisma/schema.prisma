@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  loginId   String   @unique
+  password  String
+  name      String
+  phone     String?
+  createdAt DateTime @default(now())
+
+  sessions Session[]
+  todos    Todo[]
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  lockerKey String   @unique
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([lockerKey])
+}
+
+model Calendar {
+  id         Int      @id @default(autoincrement())
+  targetDate DateTime @unique @db.Date
+  todos      Todo[]
+}
+
+model Todo {
+  id        Int      @id @default(autoincrement())
+  title     String
+  category  String   @default("업무")
+  dueTime   String?
+  isDone    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  calendarId Int
+  calendar   Calendar @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+
+  @@index([userId, calendarId])
+}
