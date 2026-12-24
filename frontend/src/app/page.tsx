@@ -24,6 +24,11 @@ const TodoPage = () => {
     removeTodo,
     logout,
   } = useTodos();
+
+  // const { user } = useUser();
+  // const { date, setDate } = useDate();
+  // const {error,loading,logout} = useLogin();
+
   if (loading) {
     return <main className="p-8 text-sm text-neutral-500">불러오는 중...</main>;
   }

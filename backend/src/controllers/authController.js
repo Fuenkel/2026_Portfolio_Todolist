@@ -5,7 +5,7 @@ const COOKIE_OPTIONS = {
   signed: true,
   sameSite: "lax",
   secure: process.env.NODE_ENV === "production",
-  maxAge: 1000 * 60 * 60 * 24 * 7,
+  maxAge: 1000 * 60 * 60 * 24 * 7, //정책적으로 변경이 필요한 요소
 };
 
 export const checkId = async (req, res, next) => {
@@ -19,7 +19,7 @@ export const checkId = async (req, res, next) => {
 
 export const signup = async (req, res, next) => {
   try {
-    const user = await authService.registerUser(req.body);
+    const user = await authService.registerUser(req.body ?? {});
     res.status(201).json({ message: "회원가입이 완료되었습니다.", user });
   } catch (err) {
     next(err);

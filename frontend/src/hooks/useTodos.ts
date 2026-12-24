@@ -31,6 +31,7 @@ export const useTodos = () => {
       setError(null);
       try {
         const data = await todoApi.list(targetDate, targetStatus);
+        // if (signal?.aborted) return;
         setTodos(data.todos);
         setSummary(data.summary);
       } catch (err) {
@@ -52,6 +53,10 @@ export const useTodos = () => {
         const { user: me } = await authApi.me();
         if (controller.signal.aborted) return;
         setUser(me);
+        if (!date) {
+          setDate(getLocalDateString());
+          return;
+        }
         await fetchTodos(date, status);
       } catch {
         if (!controller.signal.aborted) router.replace("/login");

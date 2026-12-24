@@ -65,12 +65,11 @@ export const todoApi = {
     date: string;
     category?: string;
     dueTime?: string;
-  }) => {
+  }) =>
     apiFetch<{ todo: Todo }>("/api/todos", {
       method: "POST",
       body: JSON.stringify(body),
-    });
-  },
+    }),
   update: (
     id: number,
     body: Partial<Pick<Todo, "title" | "category" | "dueTime" | "isDone">>,

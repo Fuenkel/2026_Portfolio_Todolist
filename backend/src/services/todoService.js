@@ -54,11 +54,11 @@ export const createTodo = async ({
   dueTime,
 }) => {
   const targetDate = parseDateOnly(dateStr);
-  const calendar = await prisma.calendar.upsert({
-    where: { targetDate },
-    update: {},
-    create: { targetDate },
+  await prisma.calendar.createMany({
+    data: [{ targetDate }],
+    skipDuplicates: true,
   });
+  const calendar = await prisma.calendar.findUnique({ where: { targetDate } });
 
   return prisma.todo.create({
     data: {

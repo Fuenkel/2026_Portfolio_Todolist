@@ -27,6 +27,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (err.code === "P2002") {
+    return res.status(409).json({ message: "이미 가입된 아이디입니다." });
+  }
   const statusCode = err.statusCode || 500;
   if (statusCode >= 500) {
     console.error("Unhandled Error:", err);
